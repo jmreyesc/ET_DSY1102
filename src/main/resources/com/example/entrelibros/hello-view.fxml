@@ -77,7 +77,7 @@
 
                                     <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="2">
                                         <Label text="Editorial" />
-                                        <TextField fx:id="publisherField" />
+                                        <TextField fx:id="txtEditorial" />
                                     </VBox>
 
                                     <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="2">

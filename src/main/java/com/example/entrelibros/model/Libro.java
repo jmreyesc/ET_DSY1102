@@ -33,9 +33,7 @@ public abstract class Libro {
     public void setCodigo(String codigo) {
 
         if (codigo == null || !codigo.matches("[A-Za-z]-\\d{2,}")) {
-            throw new IllegalArgumentException(
-                    "El código debe tener el formato L-01, L-02 o L-100."
-            );
+            throw new IllegalArgumentException("El código debe tener el formato L-01, L-02 o L-100.");
         }
 
         this.codigo = codigo.toUpperCase();
