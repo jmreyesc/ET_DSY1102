@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.entrelibros.controller.mainController">
+
+    <top>
+        <VBox prefHeight="74.0" prefWidth="900.0" spacing="8">
+            <padding>
+                <Insets bottom="8" left="14" right="14" top="12" />
+            </padding>
+
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="EntreLibros — Administración" />
+
+            <HBox spacing="16">
+                <RadioButton fx:id="rbLibro" selected="true" text="Libro" />
+                <RadioButton fx:id="rbProveedor" text="Proveedor" />
+            <Label fx:id="lblMensaje" prefHeight="18.0" prefWidth="696.0" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane prefHeight="538.0" prefWidth="900.0">
+            <padding>
+                <Insets bottom="14" left="14" right="14" top="8" />
+            </padding>
+
+            <HBox fx:id="bookPane" prefHeight="510.0" prefWidth="872.0" spacing="12">
+                <ScrollPane fitToWidth="true" prefHeight="490.0" prefWidth="358.0">
+                    <content>
+                        <VBox prefHeight="756.0" prefWidth="338.0" spacing="10">
+
+                            <VBox fx:id="formularioLibro" prefHeight="496.0" prefWidth="343.0" spacing="8">
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del libro" />
+
+                                <GridPane hgap="8" vgap="6">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50" />
+                                        <ColumnConstraints percentWidth="50" />
+                                    </columnConstraints>
+
+                                    <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                        <Label text="Código" />
+                                        <TextField fx:id="txtCodigo" promptText="L-01" />
+                                    </VBox>
+
+                                    <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                        <Label text="Título" />
+                                        <TextField fx:id="txtTitulo" />
+                                    </VBox>
+
+                                    <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                        <Label text="Autor" />
+                                        <TextField fx:id="txtAutor" />
+                                    </VBox>
+
+                                    <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                        <Label text="Páginas" />
+                                        <TextField fx:id="txtPaginas" />
+                                    </VBox>
+
+                                    <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                        <Label text="Editorial" />
+                                        <TextField fx:id="txtEditorial" />
+                                    </VBox>
+
+                                    <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                        <Label text="Precio base" />
+                                        <TextField fx:id="txtPrecio" promptText="10000" />
+                                    </VBox>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                                </GridPane>
+
+                                <Label text="Tipo de libro" />
+                                <ComboBox fx:id="cbTipo" maxWidth="Infinity" />
+
+                                <VBox fx:id="libroNuevo" spacing="4">
+                                    <Label text="Garantía (0 a 12 meses)" />
+                                    <TextField fx:id="txtGarantia" />
+                                </VBox>
+
+                                <VBox fx:id="libroUsado" spacing="4">
+                                    <Label text="Conservación" />
+                                    <ComboBox fx:id="cbConservacion" maxWidth="Infinity" />
+                                </VBox>
+
+                                <Label text="Proveedor" />
+                                <ComboBox fx:id="cbProveedor" maxWidth="Infinity" />
+
+                                <Label fx:id="lblPrecioVenta" text="Precio de venta: —" />
+                                <Label fx:id="lblDescripcion" text="Descripción: —" wrapText="true" />
+
+                                <HBox spacing="5">
+                                    <Button fx:id="btnRegistrar" text="Registrar" />
+                                    <Button fx:id="btnActualizar" text="Actualizar" />
+                                    <Button fx:id="btnEliminar" text="Eliminar" />
+                                    <Button fx:id="btnLimpiar" text="Limpiar" />
+                                </HBox>
+                        <VBox.margin>
+                           <Insets />
+                        </VBox.margin>
+                        <padding>
+                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                            </VBox>
+
+                            <VBox fx:id="formularioProveedor" spacing="6">
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del proveedor" />
+
+                                <Label text="RUT" />
+                                <TextField fx:id="txtRut" promptText="RUT" />
+
+                                <Label text="Nombre" />
+                                <TextField fx:id="txtNombre" />
+
+                                <Label text="Correo electrónico" />
+                                <TextField fx:id="txtCorreo" />
+
+                                <Button fx:id="addProviderButton" maxWidth="Infinity" text="Registrar proveedor" />
+                            </VBox>
+
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Inventario de libros" />
+
+                    <TableView fx:id="tblInventario" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCodigo" prefWidth="70" text="Código" />
+                            <TableColumn fx:id="colTipo" prefWidth="86.40009307861328" text="Tipo" />
+                            <TableColumn fx:id="colTitulo" prefWidth="109.60003662109375" text="Título" />
+                            <TableColumn fx:id="colProveedor" prefWidth="84.7999267578125" text="Proveedor" />
+                            <TableColumn fx:id="colPrecio" prefWidth="132.0" text="Precio" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </StackPane>
+    </center>
+</BorderPane>

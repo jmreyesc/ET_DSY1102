@@ -1,0 +1,265 @@
+package com.example.entrelibros.controller;
+
+import com.example.entrelibros.model.*;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+
+import java.text.NumberFormat;
+import java.util.Locale;
+
+public class mainController {
+    @FXML private RadioButton rbLibro;
+    @FXML private RadioButton rbProveedor;
+    @FXML private VBox formularioLibro;
+    @FXML private VBox formularioProveedor;
+
+    @FXML private TextField txtCodigo;
+    @FXML private TextField txtTitulo;
+    @FXML private TextField txtAutor;
+    @FXML private TextField txtPaginas;
+    @FXML private TextField txtEditorial;
+    @FXML private TextField txtPrecio;
+    @FXML private TextField txtGarantia;
+    @FXML private ComboBox<String> cbTipo;
+    @FXML private ComboBox<String> cbConservacion;
+    @FXML private ComboBox<Proveedor> cbProveedor;
+    @FXML private VBox libroNuevo;
+    @FXML private VBox libroUsado;
+    @FXML private Label lblPrecioVenta;
+    @FXML private Label lblMensaje;
+    @FXML
+    private Label lblDescripcion;
+
+    @FXML private TableView<Libro> tblInventario;
+    @FXML private TableColumn<Libro, String> colCodigo;
+    @FXML private TableColumn<Libro, String> colTitulo;
+    @FXML private TableColumn<Libro, String> colTipo;
+    @FXML private TableColumn<Libro, String> colProveedor;
+    @FXML private TableColumn<Libro, String> colPrecio;
+    @FXML private TableColumn<Libro, String> colEstado;
+
+    @FXML private TextField txtRut;
+    @FXML private TextField txtNombre;
+    @FXML private TextField txtCorreo;
+
+    private final ObservableList<Proveedor> proveedores =
+            FXCollections.observableArrayList();
+    private final ObservableList<Libro> libros =
+            FXCollections.observableArrayList();
+
+    private Libro libroEnEdicion;
+
+
+    @FXML
+    private void initialize() {
+        ToggleGroup grupoRegistro = new ToggleGroup();
+        rbLibro.setToggleGroup(grupoRegistro);
+        rbProveedor.setToggleGroup(grupoRegistro);
+        rbLibro.setSelected(true);
+
+        formularioLibro.disableProperty().bind(rbProveedor.selectedProperty());
+        formularioProveedor.disableProperty().bind(rbLibro.selectedProperty());
+
+        cbTipo.setItems(FXCollections.observableArrayList("Nuevo", "Usado"));
+        cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
+        actualizarCamposPorTipo();
+
+        cbConservacion.setItems(FXCollections.observableArrayList(
+                "EXCELENTE", "BUENO", "REGULAR"));
+
+        cbProveedor.setItems(proveedores);
+        configurarTabla();
+    }
+
+    private void actualizarCamposPorTipo() {
+        boolean esNuevo = "Nuevo".equals(cbTipo.getValue());
+        boolean esUsada = "Usado".equals(cbTipo.getValue());
+        libroNuevo.setDisable(!esNuevo);
+        libroUsado.setDisable(!esUsada);
+    }
+    @FXML
+    private void onRegistrar() {
+        Libro libro;
+        try {
+            libro = crearLibroDesdeFormulario();
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        try {
+            if (libroEnEdicion == null) {
+
+
+            } else {
+            }
+        } catch (PersistenciaException e) {
+            mostrarError("Error al guardar la información: " + e.getMessage());
+            return;
+        }
+
+        recargarTabla();
+        limpiarFormulario();
+    }
+
+    private Libro crearLibroDesdeFormulario() {
+        String tipo = cbTipo.getValue();
+
+        if (tipo == null) {
+            throw new IllegalArgumentException("Tipo: selecciona Nuevo o Usado.");
+        }
+
+        String codigo = normalizarCodigo(txtCodigo.getText());
+        String titulo = txtTitulo.getText().trim();
+        String autor = txtAutor.getText().trim();
+        String editorial = txtEditorial.getText().trim();
+
+        if (titulo.isEmpty()) {
+            throw new IllegalArgumentException("Título: no puede estar vacío.");
+        }
+        if (autor.isEmpty()) {
+            throw new IllegalArgumentException("Autor: no puede estar vacío.");
+        }
+        if (editorial.isEmpty()) {
+            throw new IllegalArgumentException("Editorial: no puede estar vacía.");
+        }
+
+        int paginas;
+        double precioBase;
+
+        try {
+            paginas = Integer.parseInt(txtPaginas.getText().trim());
+            precioBase = Double.parseDouble(txtPrecio.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Páginas y precio base deben ser números válidos.");
+        }
+
+        Proveedor proveedor = cbProveedor.getValue();
+        if (proveedor == null) {
+            throw new IllegalArgumentException("Proveedor: selecciona uno.");
+        }
+
+        if ("Nuevo".equals(tipo)) {
+            int garantia;
+
+            try {
+                garantia = Integer.parseInt(txtGarantia.getText().trim());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("Garantía: ingresa un número entre 0 y 12.");
+            }
+
+            return new LibroNuevo(codigo, titulo, autor, paginas, precioBase, editorial, proveedor, garantia);
+        }
+
+        if ("Usado".equals(tipo)) {
+            String conservacion = cbConservacion.getValue();
+
+            if (conservacion == null) {
+                throw new IllegalArgumentException("Conservación: selecciona EXCELENTE, BUENO o REGULAR.");
+            }
+
+            return new LibroUsado(codigo, titulo, autor, paginas, precioBase, editorial, proveedor, conservacion);
+        }
+
+        throw new IllegalArgumentException("Tipo de libro no reconocido.");
+    }
+
+
+    // Cambia el codigo al formato esperado
+    private String normalizarCodigo(String texto) {
+        if (texto == null || texto.trim().isEmpty()) {
+            throw new IllegalArgumentException("Código: no puede estar vacío.");
+        }
+
+        String codigo = texto.trim().toUpperCase();
+
+        if (codigo.matches("[A-Z]-\\d")) {
+            codigo = codigo.substring(0, 2) + "0" + codigo.substring(2);
+        }
+
+        return codigo;
+    }
+
+    private void limpiarFormulario() {
+        libroEnEdicion = null;
+        tblInventario.getSelectionModel().clearSelection();
+
+        txtCodigo.clear();
+        txtTitulo.clear();
+        txtAutor.clear();
+        txtPaginas.clear();
+        txtEditorial.clear();
+        txtPrecio.clear();
+        txtGarantia.clear();
+
+        cbTipo.setValue("Nuevo");
+        cbConservacion.getSelectionModel().clearSelection();
+        cbProveedor.getSelectionModel().clearSelection();
+
+        actualizarCamposPorTipo();
+
+        lblPrecioVenta.setText("Precio de venta: —");
+        lblDescripcion.setText("Descripción: —");
+        lblMensaje.setText("");
+        lblMensaje.setStyle("");
+    }
+
+    private boolean recargarTabla() {
+        try {
+            //libros.setAll(daoBD.obtenerTodos());
+            return true;
+        } catch (PersistenciaException e) {
+            libros.clear();
+            mostrarError("Error al leer la información: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private void configurarTabla() {
+        colCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCodigo()));
+
+        colTitulo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTitulo()));
+
+        colTipo.setCellValueFactory(d -> {
+            Libro libro = d.getValue();
+            String tipo = libro instanceof LibroNuevo ? "Nuevo" : "Usado";
+            return new SimpleStringProperty(tipo);
+        });
+
+        // falta columna proveedor
+
+        colPrecio.setCellValueFactory(d -> new SimpleStringProperty(formatearPrecio(d.getValue().calcularPrecioVenta())));
+
+        colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
+
+        tblInventario.setItems(libros);
+    }
+
+    private String formatearPrecio(double precio) {
+        NumberFormat formato = NumberFormat.getIntegerInstance(
+                Locale.forLanguageTag("es-CL"));
+        return "$" + formato.format(precio);
+    }
+
+    private void mostrarExito(String mensaje) {
+        mostrarMensaje(mensaje, "#eef5ec", "#a9cfa1", "#1e4620");
+    }
+
+    private void mostrarInfo(String mensaje) {
+        mostrarMensaje(mensaje, "#eef3f8", "#a8c1d9", "#1f3a56");
+    }
+
+    private void mostrarError(String mensaje) {
+        mostrarMensaje(mensaje, "#fbeeee", "#e0a3a3", "#8a1f1f");
+    }
+
+    private void mostrarMensaje(String mensaje, String fondo, String borde, String texto) {
+        lblMensaje.setStyle("-fx-padding: 8 10 8 10; -fx-background-color: " + fondo
+                + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
+        lblMensaje.setText(mensaje);
+    }
+}
