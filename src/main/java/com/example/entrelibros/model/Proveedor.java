@@ -1,19 +1,19 @@
 package com.example.entrelibros.model;
 
 public class Proveedor {
-    private int rut;
+    private String rut;
     private String nombre;
 
-    public Proveedor(int rut, String nombre) {
+    public Proveedor(String rut, String nombre) {
         setRut(rut);
         setNombre(nombre);
     }
 
-    public void setRut(int rut) {
-        if (rut <= 0) {
-            throw new IllegalArgumentException("El RUT debe ser mayor a cero.");
+    public void setRut(String rut) {
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT no puede estar vacío.");
         }
-        this.rut = rut;
+        this.rut = rut.trim();
     }
 
     public void setNombre(String nombre) {
@@ -27,7 +27,7 @@ public class Proveedor {
         return nombre;
     }
 
-    public int getRut() {
+    public String getRut() {
         return rut;
     }
 
