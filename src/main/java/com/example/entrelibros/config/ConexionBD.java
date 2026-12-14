@@ -1,0 +1,18 @@
+package com.example.entrelibros.config;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class conexionBD {
+    private static final String USUARIO = "";
+    private static final String CLAVE = "";
+    private static final String SERVICIO = "";
+    private static final String WALLET = "";
+
+    public static Connection conn() throws SQLException {
+            System.setProperty("oracle.net.tns_admin", WALLET);
+            String url = "jdbc:oracle:thin:@" + SERVICIO;
+            return DriverManager.getConnection(url, USUARIO, CLAVE);
+        }
+    }
+}
