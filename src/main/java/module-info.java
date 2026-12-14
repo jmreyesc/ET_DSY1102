@@ -8,4 +8,6 @@ module com.example.entrelibros {
 
     opens com.example.entrelibros to javafx.fxml;
     exports com.example.entrelibros;
+    exports com.example.entrelibros.controller;
+    opens com.example.entrelibros.controller to javafx.fxml;
 }

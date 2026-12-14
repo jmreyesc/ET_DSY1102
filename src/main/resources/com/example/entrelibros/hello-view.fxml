@@ -17,10 +17,10 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.entrelibros.HelloController">
+<BorderPane prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.entrelibros.controller.mainController">
 
     <top>
-        <VBox spacing="8">
+        <VBox prefHeight="74.0" prefWidth="900.0" spacing="8">
             <padding>
                 <Insets bottom="8" left="14" right="14" top="12" />
             </padding>
@@ -30,22 +30,23 @@
             <HBox spacing="16">
                 <RadioButton fx:id="rbLibro" selected="true" text="Libro" />
                 <RadioButton fx:id="rbProveedor" text="Proveedor" />
+            <Label fx:id="lblMensaje" prefHeight="18.0" prefWidth="696.0" />
             </HBox>
         </VBox>
     </top>
 
     <center>
-        <StackPane>
+        <StackPane prefHeight="538.0" prefWidth="900.0">
             <padding>
                 <Insets bottom="14" left="14" right="14" top="8" />
             </padding>
 
-            <HBox fx:id="bookPane" spacing="12">
-                <ScrollPane fitToWidth="true" prefWidth="370">
+            <HBox fx:id="bookPane" prefHeight="510.0" prefWidth="872.0" spacing="12">
+                <ScrollPane fitToWidth="true" prefHeight="490.0" prefWidth="358.0">
                     <content>
-                        <VBox spacing="10">
+                        <VBox prefHeight="756.0" prefWidth="338.0" spacing="10">
 
-                            <VBox fx:id="formulario" spacing="8">
+                            <VBox fx:id="formularioLibro" prefHeight="496.0" prefWidth="343.0" spacing="8">
                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del libro" />
 
                                 <GridPane hgap="8" vgap="6">
@@ -93,12 +94,12 @@
                                 <Label text="Tipo de libro" />
                                 <ComboBox fx:id="cbTipo" maxWidth="Infinity" />
 
-                                <VBox fx:id="newBookBox" spacing="4">
+                                <VBox fx:id="libroNuevo" spacing="4">
                                     <Label text="Garantía (0 a 12 meses)" />
                                     <TextField fx:id="txtGarantia" />
                                 </VBox>
 
-                                <VBox fx:id="usedBookBox" spacing="4">
+                                <VBox fx:id="libroUsado" spacing="4">
                                     <Label text="Conservación" />
                                     <ComboBox fx:id="cbConservacion" maxWidth="Infinity" />
                                 </VBox>
@@ -123,20 +124,17 @@
                         </padding>
                             </VBox>
 
-                            <VBox fx:id="providerForm" spacing="6">
+                            <VBox fx:id="formularioProveedor" spacing="6">
                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del proveedor" />
 
                                 <Label text="RUT" />
-                                <TextField fx:id="rutField" promptText="RUT" />
+                                <TextField fx:id="txtRut" promptText="RUT" />
 
                                 <Label text="Nombre" />
-                                <TextField fx:id="providerNameField" />
-
-                                <Label text="Teléfono" />
-                                <TextField fx:id="phoneField" />
+                                <TextField fx:id="txtNombre" />
 
                                 <Label text="Correo electrónico" />
-                                <TextField fx:id="emailField" />
+                                <TextField fx:id="txtCorreo" />
 
                                 <Button fx:id="addProviderButton" maxWidth="Infinity" text="Registrar proveedor" />
                             </VBox>
