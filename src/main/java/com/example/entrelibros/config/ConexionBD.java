@@ -3,7 +3,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class conexionBD {
+public class ConexionBD {
     private static final String USUARIO = "";
     private static final String CLAVE = "";
     private static final String SERVICIO = "";
