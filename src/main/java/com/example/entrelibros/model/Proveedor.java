@@ -1,5 +1,7 @@
 package com.example.entrelibros.model;
 
+import java.util.Objects;
+
 public class Proveedor {
     private String rut;
     private String nombre;
@@ -29,6 +31,18 @@ public class Proveedor {
 
     public String getRut() {
         return rut;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Proveedor that)) return false;
+        return Objects.equals(rut, that.rut);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(rut);
     }
 
     @Override

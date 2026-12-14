@@ -59,7 +59,7 @@ public class LibroDaoBD implements LibroDAO {
             }
             return libros;
         } catch (SQLException ex) {
-            throw new RuntimeException(ex);
+            throw new PersistenciaException("Error al obtener los libros desde la base de datos.", ex);
         }
     }
 
@@ -100,7 +100,7 @@ public class LibroDaoBD implements LibroDAO {
             }
             ps.executeUpdate();
         } catch (SQLException ex) {
-            throw new RuntimeException(ex);
+            throw new PersistenciaException("Error al insertar el libro en la base de datos.", ex);
         }
     }
 
@@ -131,16 +131,16 @@ public class LibroDaoBD implements LibroDAO {
                 ps.executeUpdate();
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new PersistenciaException("Error al actualizar el libro en la base de datos.", e);
         }
     }
 
     @Override
-    public void eliminar(int id) {
+    public void eliminar(String codigo) {
         String sql = "DELETE FROM libro WHERE codigo = ?";
         try (Connection con = ConexionBD.conn();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, String.valueOf(id));
+            ps.setString(1, codigo);
             ps.executeUpdate();
         } catch (SQLException ex) {
             throw new PersistenciaException("No fue posible eliminar", ex);

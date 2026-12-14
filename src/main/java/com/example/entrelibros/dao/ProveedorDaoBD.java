@@ -27,7 +27,7 @@ public class ProveedorDaoBD implements ProveedorDAO {
             }
             return proveedores;
         } catch (SQLException ex) {
-            throw new RuntimeException(ex);
+            throw new PersistenciaException("Error al obtener los proveedores desde la base de datos.", ex);
         }
     }
 
@@ -40,7 +40,7 @@ public class ProveedorDaoBD implements ProveedorDAO {
             ps.setString(2, proveedor.getNombre());
             ps.executeUpdate();
         } catch (SQLException ex) {
-            throw new RuntimeException(ex);
+            throw new PersistenciaException("Error al insertar el proveedor en la base de datos.", ex);
         }
     }
 
@@ -53,7 +53,7 @@ public class ProveedorDaoBD implements ProveedorDAO {
             ps.setString(2, proveedor.getRut());
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new PersistenciaException("Error al actualizar el proveedor en la base de datos.", e);
         }
     }
 
