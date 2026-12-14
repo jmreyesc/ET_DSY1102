@@ -1,16 +1,157 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.entrelibros.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.entrelibros.HelloController">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <fx:define>
+        <ToggleGroup fx:id="tipoRegistro" />
+    </fx:define>
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="8" left="14" right="14" top="12" />
+            </padding>
+
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="EntreLibros" />
+
+            <HBox spacing="16">
+                <RadioButton fx:id="rbLibro" selected="true" text="Registrar libro" toggleGroup="$tipoRegistro">
+               </RadioButton>
+                <RadioButton fx:id="rbProveedor" text="Registrar proveedor" toggleGroup="$tipoRegistro" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <padding>
+                <Insets bottom="14" left="14" right="14" top="8" />
+            </padding>
+
+            <!-- Pantalla de libros -->
+            <HBox fx:id="bookPane" spacing="12">
+                <ScrollPane fitToWidth="true" prefWidth="300">
+                    <content>
+                        <VBox spacing="6">
+                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del libro" />
+
+                            <Label text="Código" />
+                            <TextField fx:id="txtCodigo" promptText="L-01" />
+
+                            <Label text="Título" />
+                            <TextField fx:id="txtTitulo" />
+
+                            <Label text="Autor" />
+                            <TextField fx:id="txtAutor" />
+
+                            <Label text="Páginas" />
+                            <TextField fx:id="txtPaginas" />
+
+                            <Label text="Editorial" />
+                            <TextField fx:id="publisherField" />
+
+                            <Label text="Precio base" />
+                            <TextField fx:id="txtPrecio" promptText="10000" />
+
+                            <Label text="Tipo" />
+                            <ComboBox fx:id="cbTipo" maxWidth="Infinity" />
+
+                            <VBox fx:id="newBookBox" spacing="4">
+                                <Label text="Garantía (0 a 12 meses)" />
+                        <TextField fx:id="txtGarantia" />
+                            </VBox>
+
+                            <VBox fx:id="usedBookBox" spacing="4">
+                                <Label text="Conservación" />
+                                <ComboBox fx:id="cbConservacion" maxWidth="Infinity" />
+                            </VBox>
+
+                            <Label text="Proveedor" />
+                            <ComboBox fx:id="cbProveedor" maxWidth="Infinity" />
+
+                            <Label fx:id="lblPrecioVenta" text="Precio de venta: —" />
+                            <Label fx:id="lblDescripcion" text="Descripción: —" wrapText="true" />
+
+                            <HBox spacing="5">
+                                <Button fx:id="addBookButton" text="Registrar" />
+                                <Button fx:id="updateBookButton" text="Actualizar" />
+                            </HBox>
+
+                            <HBox spacing="5">
+                                <Button fx:id="sellBookButton" text="Vender" />
+                                <Button fx:id="deleteBookButton" text="Eliminar" />
+                                <Button fx:id="clearBookButton" text="Limpiar" />
+                            </HBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Inventario" />
+
+                    <TableView fx:id="tblInventario" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCodigo" prefWidth="70" text="Código" />
+                            <TableColumn fx:id="colTitulo" prefWidth="130" text="Título" />
+                            <TableColumn fx:id="colTipo" prefWidth="65" text="Tipo" />
+                            <TableColumn fx:id="colProveedor" prefWidth="100" text="Proveedor" />
+                            <TableColumn fx:id="colEstado" prefWidth="80" text="Estado" />
+                            <TableColumn fx:id="colPrecio" prefWidth="85" text="Precio" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+
+            <!-- Pantalla de proveedores -->
+            <HBox fx:id="providerPane" managed="false" spacing="12" visible="false">
+
+                <VBox prefWidth="260" spacing="8">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del proveedor" />
+
+                    <Label text="RUT" />
+                    <TextField fx:id="rutField" promptText="RUT" />
+
+                    <Label text="Nombre" />
+                    <TextField fx:id="providerNameField" />
+
+                    <Label text="Teléfono" />
+                    <TextField fx:id="phoneField" />
+
+                    <Label text="Correo electrónico" />
+                    <TextField fx:id="emailField" />
+
+                    <Button fx:id="addProviderButton" maxWidth="Infinity" text="Agregar proveedor" />
+                    <Button fx:id="deleteProviderButton" maxWidth="Infinity" text="Eliminar seleccionado" />
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Proveedores registrados" />
+
+                    <TableView fx:id="providerTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="rutColumn" prefWidth="110" text="RUT" />
+                            <TableColumn fx:id="providerNameColumn" prefWidth="150" text="Nombre" />
+                            <TableColumn fx:id="phoneColumn" prefWidth="110" text="Teléfono" />
+                            <TableColumn fx:id="emailColumn" prefWidth="200" text="Correo" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </StackPane>
+    </center>
+</BorderPane>
