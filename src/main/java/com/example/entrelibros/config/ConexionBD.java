@@ -10,9 +10,8 @@ public class ConexionBD {
     private static final String WALLET = "";
 
     public static Connection conn() throws SQLException {
-            System.setProperty("oracle.net.tns_admin", WALLET);
-            String url = "jdbc:oracle:thin:@" + SERVICIO;
-            return DriverManager.getConnection(url, USUARIO, CLAVE);
-        }
+        System.setProperty("oracle.net.tns_admin", WALLET);
+        String url = "jdbc:oracle:thin:@" + SERVICIO;
+        return DriverManager.getConnection(url, USUARIO, CLAVE);
     }
 }
