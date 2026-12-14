@@ -136,7 +136,7 @@
                                 <Label text="Correo electrónico" />
                                 <TextField fx:id="txtCorreo" />
 
-                                <Button fx:id="addProviderButton" maxWidth="Infinity" text="Registrar proveedor" />
+                                <Button fx:id="btnRegistrarP" maxWidth="Infinity" text="Registrar proveedor" />
                             </VBox>
 
                         </VBox>

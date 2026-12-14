@@ -11,6 +11,6 @@ public interface LibroDAO {
 
     void actualizar(Libro equipo);
 
-    void eliminar(int id);
+    void eliminar(String codigo);
 
 }

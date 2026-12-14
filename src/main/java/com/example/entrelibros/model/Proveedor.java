@@ -1,5 +1,38 @@
 package com.example.entrelibros.model;
 
 public class Proveedor {
+    private String rut;
+    private String nombre;
 
+    public Proveedor(String rut, String nombre) {
+        setRut(rut);
+        setNombre(nombre);
+    }
+
+    public void setRut(String rut) {
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT no puede estar vacío.");
+        }
+        this.rut = rut.trim();
+    }
+
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del proveedor no puede estar vacío.");
+        }
+        this.nombre = nombre.trim();
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getRut() {
+        return rut;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + rut + ")";
+    }
 }

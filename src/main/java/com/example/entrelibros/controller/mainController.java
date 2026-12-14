@@ -1,5 +1,7 @@
 package com.example.entrelibros.controller;
 
+import com.example.entrelibros.dao.LibroDAO;
+import com.example.entrelibros.dao.LibroDaoBD;
 import com.example.entrelibros.model.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -40,11 +42,16 @@ public class mainController {
     @FXML private TableColumn<Libro, String> colTipo;
     @FXML private TableColumn<Libro, String> colProveedor;
     @FXML private TableColumn<Libro, String> colPrecio;
-    @FXML private TableColumn<Libro, String> colEstado;
 
     @FXML private TextField txtRut;
     @FXML private TextField txtNombre;
     @FXML private TextField txtCorreo;
+
+    @FXML private Button btnRegistrar;
+    @FXML private Button btnActualizar;
+    @FXML private Button btnEliminar;
+    @FXML private Button btnLimpiar;
+
 
     private final ObservableList<Proveedor> proveedores =
             FXCollections.observableArrayList();
@@ -52,6 +59,8 @@ public class mainController {
             FXCollections.observableArrayList();
 
     private Libro libroEnEdicion;
+
+    private final LibroDAO dao = new LibroDaoBD();
 
 
     @FXML
@@ -67,12 +76,19 @@ public class mainController {
         cbTipo.setItems(FXCollections.observableArrayList("Nuevo", "Usado"));
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
         actualizarCamposPorTipo();
+        cbTipo.setValue("Nuevo");
 
         cbConservacion.setItems(FXCollections.observableArrayList(
                 "EXCELENTE", "BUENO", "REGULAR"));
 
         cbProveedor.setItems(proveedores);
         configurarTabla();
+
+        btnActualizar.setOnAction(event -> onEditar());
+        btnEliminar.setOnAction(event -> onEliminar());
+        btnRegistrar.setOnAction(event -> onRegistrar());
+        btnLimpiar.setOnAction(event -> limpiarFormulario());
+
     }
 
     private void actualizarCamposPorTipo() {
@@ -104,6 +120,95 @@ public class mainController {
 
         recargarTabla();
         limpiarFormulario();
+    }
+
+    @FXML
+    private void onEditar() {
+        Libro seleccionado = tblInventario.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Selecciona un libro de la tabla para editarlo.");
+            return;
+        }
+
+        libroEnEdicion = seleccionado;
+
+        txtCodigo.setText(seleccionado.getCodigo());
+        txtTitulo.setText(seleccionado.getTitulo());
+        txtAutor.setText(seleccionado.getAutor());
+        txtPaginas.setText(String.valueOf(seleccionado.getPaginas()));
+        txtPrecio.setText(String.valueOf(seleccionado.getPrecioBase()));
+        txtEditorial.setText(seleccionado.getEditorial());
+        cbProveedor.setValue(seleccionado.getProveedor());
+
+        if (seleccionado instanceof LibroNuevo) {
+            LibroNuevo nuevo = (LibroNuevo) seleccionado;
+            cbTipo.setValue("Nuevo");
+            txtGarantia.setText(String.valueOf(nuevo.getGarantiaMeses()));
+            cbConservacion.getSelectionModel().clearSelection();
+        } else if (seleccionado instanceof LibroUsado) {
+            LibroUsado usado = (LibroUsado) seleccionado;
+            cbTipo.setValue("Usado");
+            cbConservacion.setValue(usado.getConservacion());
+            txtGarantia.clear();
+        }
+
+        actualizarCamposPorTipo();
+        mostrarInfo("Edita los datos y pulsa Registrar para guardar los cambios.");
+    }
+
+    @FXML
+    private void onCancelar() {
+        limpiarFormulario();
+        mostrarInfo("Edición cancelada.");
+    }
+
+    @FXML
+    private void onEliminar() {
+        Libro seleccionado = tblInventario.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Selecciona un libro de la tabla para eliminarlo.");
+            return;
+        }
+
+        libros.remove(seleccionado);
+
+        if (seleccionado == libroEnEdicion) {
+            limpiarFormulario();
+        }
+
+        tblInventario.refresh();
+        mostrarExito("Libro eliminado: " + seleccionado.getTitulo() + ".");
+    }
+
+    @FXML
+    private void onRegistrarProveedor() {
+        String rut = txtRut.getText().trim();
+        String nombre = txtNombre.getText().trim();
+        String correo = txtCorreo.getText().trim();
+
+        if (rut.isEmpty() || nombre.isEmpty() || correo.isEmpty()) {
+            mostrarError("Completa el RUT, nombre y correo del proveedor.");
+            return;
+        }
+
+        boolean rutExiste = proveedores.stream()
+                .anyMatch(p -> p.getRut().equalsIgnoreCase(rut));
+
+        if (rutExiste) {
+            mostrarError("Ya existe un proveedor con ese RUT.");
+            return;
+        }
+
+        Proveedor proveedor = new Proveedor(rut, nombre);
+        proveedores.add(proveedor);
+
+        txtRut.clear();
+        txtNombre.clear();
+        txtCorreo.clear();
+
+        mostrarExito("Proveedor registrado correctamente.");
     }
 
     private Libro crearLibroDesdeFormulario() {
@@ -210,7 +315,7 @@ public class mainController {
 
     private boolean recargarTabla() {
         try {
-            //libros.setAll(daoBD.obtenerTodos());
+            libros.setAll(dao.obtenerTodos());
             return true;
         } catch (PersistenciaException e) {
             libros.clear();
@@ -233,8 +338,6 @@ public class mainController {
         // falta columna proveedor
 
         colPrecio.setCellValueFactory(d -> new SimpleStringProperty(formatearPrecio(d.getValue().calcularPrecioVenta())));
-
-        colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
 
         tblInventario.setItems(libros);
     }
@@ -262,4 +365,5 @@ public class mainController {
                 + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
         lblMensaje.setText(mensaje);
     }
+
 }
