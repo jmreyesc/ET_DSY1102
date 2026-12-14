@@ -4,9 +4,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionBD {
-    private static final String USUARIO = "";
-    private static final String CLAVE = "";
-    private static final String SERVICIO = "";
+    private static final String USUARIO = "ADMIN";
+    private static final String CLAVE = "DUOCET_DSY1102";
+    private static final String SERVICIO = "y9hd53reb7x418r9_low";
     private static final String WALLET = "";
 
     public static Connection conn() throws SQLException {
